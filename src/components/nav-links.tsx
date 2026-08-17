@@ -24,8 +24,6 @@ export function NavLinks() {
     const computeActive = () => {
       ticking = false;
 
-      // Once scrolled to (or within a couple px of) the bottom, the trigger line
-      // below can never reach a short final section — pin the last one directly.
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       if (atBottom) {
         setActive(sections[sections.length - 1]?.id ?? '');

@@ -2,30 +2,26 @@
 
 import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
+import { THEME_EVENT, setTheme, toggleTheme } from '@/lib/theme';
 
 export function ThemeToggle() {
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
+    const onThemeChange = (event: Event) => {
+      setDark((event as CustomEvent<{ dark: boolean }>).detail.dark);
+    };
+    window.addEventListener(THEME_EVENT, onThemeChange);
+
     const stored = localStorage.getItem('theme');
     const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const nextDark = stored ? stored === 'dark' : preferred;
-    document.documentElement.classList.toggle('dark', nextDark);
-    // One-time sync from localStorage/system preference on mount; there is no
-    // external subscription to attach here, so a direct setState is intended.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setDark(nextDark);
+    setTheme(stored ? stored === 'dark' : preferred);
+
+    return () => window.removeEventListener(THEME_EVENT, onThemeChange);
   }, []);
 
-  const toggle = () => {
-    const next = !dark;
-    setDark(next);
-    document.documentElement.classList.toggle('dark', next);
-    localStorage.setItem('theme', next ? 'dark' : 'light');
-  };
-
   return (
-    <button className="icon-button" onClick={toggle} aria-label="Toggle theme" type="button">
+    <button className="icon-button" onClick={toggleTheme} aria-label="Toggle theme" type="button">
       {dark ? <Sun size={18} /> : <Moon size={18} />}
     </button>
   );

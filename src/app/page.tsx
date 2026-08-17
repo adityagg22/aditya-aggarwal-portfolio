@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { Mail, ArrowUpRight, Download, Code2, Layers, Database, GitBranch, Cloud } from 'lucide-react';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { NavLinks } from '@/components/nav-links';
+import { CommandPalette } from '@/components/command-palette';
 import { Reveal } from '@/components/reveal';
 
 const experience = [
@@ -16,21 +17,6 @@ const experience = [
     ],
     stats: null as { value: string; label: string }[] | null,
     technologies: ['React', 'Python', 'Flask', 'REST APIs', 'OAuth2/OIDC'],
-  },
-  {
-    role: 'Project Manager / Software Engineer',
-    org: 'Delta Dental of Michigan',
-    period: 'Aug 2025 — Dec 2025',
-    bullets: [
-      'Led a 6-member software team building an internal application that analyzed 7,000+ business rules, cutting SME review effort by 500+ hours a year.',
-      'Translated stakeholder requirements into application features using FastAPI, PostgreSQL, Angular, and TypeScript.',
-      'Designed backend services and relational schemas that turned structured business-rule data into application-ready datasets and workflows.',
-    ],
-    stats: [
-      { value: '7,000+', label: 'Business rules analyzed' },
-      { value: '500+', label: 'Hours saved / year' },
-    ],
-    technologies: ['Angular', 'TypeScript', 'FastAPI', 'PostgreSQL', 'REST APIs'],
   },
   {
     role: 'Software Development Summer Intern',
@@ -48,26 +34,36 @@ const experience = [
   },
 ];
 
-const projects = [
+const featuredProject = {
+  name: 'Cloudmart',
+  description:
+    'A cloud-native e-commerce platform deployed on AWS EKS with a cross-cloud data workflow syncing DynamoDB and BigQuery, sentiment analysis, and Terraform-provisioned infrastructure.',
+  tags: ['React', 'AWS', 'Docker', 'Kubernetes', 'Terraform'],
+  github: 'https://github.com/adityagg22/cloudmart',
+  live: 'https://cloudmart-bay.vercel.app/',
+  image: '/projects/cloudmart.png' as string | null,
+};
+
+const otherProjects = [
   {
-    name: 'Cloudmart',
+    name: 'Delta Dental AIRMG',
+    kicker: 'AI Rule Metadata Generator · Capstone Project',
     description:
-      'A cloud-native e-commerce platform deployed on AWS EKS with a cross-cloud data workflow syncing DynamoDB and BigQuery, sentiment analysis, and Terraform-provisioned infrastructure.',
-    tags: ['React', 'AWS', 'Docker', 'Kubernetes', 'Terraform'],
-    github: 'https://github.com/adityagg22/cloudmart',
-    live: '#',
-    // Drop a screenshot at public/projects/cloudmart.png and set this path to swap in the real preview.
-    image: null as string | null,
+      'Led a 6-member capstone team building a full-stack app that analyzes business-rule data and generates structured, AI-assisted metadata — using Azure OpenAI to cut estimated SME review effort by 500+ hours a year.',
+    tags: ['Angular', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Docker', 'Azure OpenAI'],
+    highlight: { value: '500+', label: 'Hours saved / year' },
+    links: null as { live: string; github: string } | null,
+    note: 'Internal capstone project',
   },
   {
     name: 'UserClarity',
+    kicker: 'Full-Stack Usability Testing Platform',
     description:
       'A full-stack usability-testing platform for turning recorded sessions into structured, actionable product insights — video uploads, tagging, and AI-generated report summaries.',
     tags: ['Next.js', 'TypeScript', 'Azure', 'Cosmos DB'],
-    github: '#',
-    live: '#',
-    // Drop a screenshot at public/projects/userclarity.png and set this path to swap in the real preview.
-    image: null as string | null,
+    highlight: null as { value: string; label: string } | null,
+    links: null as { live: string; github: string } | null,
+    note: 'Project details available upon request',
   },
 ];
 
@@ -111,6 +107,7 @@ export default function Home() {
         <a className="brand" href="#top">Aditya Aggarwal</a>
         <NavLinks />
         <div className="header-actions">
+          <CommandPalette />
           <ThemeToggle />
         </div>
       </header>
@@ -261,64 +258,80 @@ export default function Home() {
         <p className="section-kicker">04 / Featured Projects</p>
         <h2>Selected work.</h2>
         <div className="projects-stack">
-          {projects.map((project, index) => {
-            const media = project.image ? (
-              <Image src={project.image} alt={`${project.name} screenshot`} fill sizes="(max-width: 760px) 100vw, 640px" />
-            ) : (
-              <div className="project-feature-placeholder">{project.name}</div>
-            );
-
-            const actions = (
-              <div className="project-actions">
-                <a href={project.live} className="button primary">
-                  Live Demo <ArrowUpRight size={15} />
-                </a>
-                <a href={project.github} className="button secondary">
-                  GitHub <ArrowUpRight size={15} />
-                </a>
+          <Reveal>
+            <article className="project-feature-primary">
+              <div className="project-feature-media">
+                {featuredProject.image ? (
+                  <Image
+                    src={featuredProject.image}
+                    alt={`${featuredProject.name} screenshot`}
+                    fill
+                    sizes="(max-width: 1040px) 100vw, 1040px"
+                    quality={90}
+                  />
+                ) : (
+                  <div className="project-feature-placeholder">{featuredProject.name}</div>
+                )}
               </div>
-            );
-
-            if (index === 0) {
-              return (
-                <Reveal key={project.name}>
-                  <article className="project-feature-primary">
-                    <div className="project-feature-media">{media}</div>
-                    <div className="project-feature-body">
-                      <div>
-                        <div className="project-number">0{index + 1}</div>
-                        <h3>{project.name}</h3>
-                        <p>{project.description}</p>
-                      </div>
-                      <div>
-                        <div className="tags">
-                          {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
-                        </div>
-                        {actions}
-                      </div>
-                    </div>
-                  </article>
-                </Reveal>
-              );
-            }
-
-            return (
-              <Reveal key={project.name} delay={80}>
-                <article className="project-feature-secondary">
-                  <div className="project-feature-media">{media}</div>
-                  <div>
-                    <div className="project-number">0{index + 1}</div>
-                    <h3>{project.name}</h3>
-                    <p>{project.description}</p>
-                    <div className="tags">
-                      {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
-                    </div>
-                    {actions}
+              <div className="project-feature-body">
+                <div>
+                  <div className="project-number">01</div>
+                  <h3>{featuredProject.name}</h3>
+                  <p>{featuredProject.description}</p>
+                </div>
+                <div>
+                  <div className="tags">
+                    {featuredProject.tags.map((tag) => <span key={tag}>{tag}</span>)}
                   </div>
+                  <div className="project-actions">
+                    <a href={featuredProject.live} target="_blank" rel="noreferrer" className="button primary">
+                      Live Demo <ArrowUpRight size={15} />
+                    </a>
+                    <a href={featuredProject.github} target="_blank" rel="noreferrer" className="button secondary">
+                      GitHub <ArrowUpRight size={15} />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </Reveal>
+
+          <div className="project-compact-grid">
+            {otherProjects.map((project, index) => (
+              <Reveal key={project.name} delay={80 + index * 60}>
+                <article className="project-compact">
+                  <div className="project-number">0{index + 2}</div>
+                  <h3>{project.name}</h3>
+                  <p className="project-compact-kicker">{project.kicker}</p>
+                  <p className="project-compact-desc">{project.description}</p>
+
+                  {project.highlight ? (
+                    <div className="project-highlight">
+                      <span className="stat-value">{project.highlight.value}</span>
+                      <span className="stat-label">{project.highlight.label}</span>
+                    </div>
+                  ) : null}
+
+                  <div className="tags">
+                    {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                  </div>
+
+                  {project.links ? (
+                    <div className="project-actions">
+                      <a href={project.links.live} className="button primary">
+                        Live Demo <ArrowUpRight size={15} />
+                      </a>
+                      <a href={project.links.github} className="button secondary">
+                        GitHub <ArrowUpRight size={15} />
+                      </a>
+                    </div>
+                  ) : (
+                    <span className="project-static-label">{project.note}</span>
+                  )}
                 </article>
               </Reveal>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </section>
 
